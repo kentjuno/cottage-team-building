@@ -44,7 +44,7 @@ article{position:relative;display:flex;min-width:0}
 .notice{display:flex;align-items:center;gap:18px;background:#ffe5ce;border:none}
 .notice .art{width:94px;flex-shrink:0;border-radius:13px}
 .notice b{display:block;font-size:19px}
-#schedule .panel{display:flex;gap:16px;padding:13px 0;border:none;border-bottom:1px solid var(--line);background:none;border-radius:0;margin:0}
+#schedule>.panel{display:flex;gap:16px;padding:13px 0;border:none;border-bottom:1px solid var(--line);background:none;border-radius:0;margin:0}
 #schedule small{min-width:112px;color:var(--red);font-weight:bold}
 #schedule br,[hidden]{display:none!important}
 #schedule,#tools,#check{max-width:780px;margin:auto}
@@ -72,6 +72,36 @@ input[type=checkbox]{width:22px;accent-color:#165254}
 footer{text-align:center;padding:40px 0;color:#526463;font-size:14px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:6px}nav a{font-size:14px;padding:9px}.hero{grid-template-columns:50% 50%}}
 @media(max-width:730px){nav{padding:12px 0}nav .row{order:3;justify-content:space-between;width:100%;gap:0}nav .row a{padding:9px 6px;font-size:clamp(12px,3.6vw,15px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}.hero{display:flex;flex-direction:column-reverse;border-radius:22px}.hero img{height:48vw;object-position:50% 42%}.hero>div{width:100%;padding:20px}.hero h1{font-size:clamp(36px,10vw,54px);margin:8px 0 16px}.hero button,.hero a{font-size:14px}.hero button{padding:11px 14px}.info{padding:11px}.info strong{font-size:17px}.info small{font-size:12px}.notice{padding:14px;gap:12px}.notice .art{width:64px;aspect-ratio:1.5}.notice b{font-size:16px}.star{top:4px;right:4px}.line{gap:0}#filters>*{flex:1 1 42%;font-size:14px;padding:9px}#filters input{flex-basis:100%;font-size:16px}#schedule small{min-width:60px;width:60px}#inside{padding:17px}.kicker{font-size:11px}}
+#schedule>.panel>div{min-width:0}
+#explore{background:white;border:1px solid var(--line);border-radius:24px;overflow:hidden;margin:14px 0 20px}
+.tripHead{background:linear-gradient(100deg,#093a39 14%,#103b3dce 50%,#103b3d22),url(hero.webp) center 40%/cover;color:white;padding:20px}
+.tripHead h2{font:700 clamp(28px,6vw,42px)/1 Georgia,serif;margin:7px 0 10px}
+.tripHead .kicker{color:#ffcf78}
+.tripHead p{font-size:14px;margin:0}
+#tripFilters{display:flex;gap:7px;padding:10px;overflow:auto;scrollbar-width:thin}
+#tripFilters button{flex:none;border-radius:25px;padding:7px 13px;font-size:14px}
+#tripMap{height:clamp(255px,36svh,420px);width:100%;isolation:isolate;background:#dfedea}
+#tripMap .leaflet-control a{min-height:0}
+#tripMap .leaflet-control-attribution a{font-size:11px}
+.tripPin{display:grid!important;place-items:center;border:2px solid white;background:#fffcf4;box-shadow:0 2px 7px #14373666;border-radius:50%;font-size:20px;color:#17383a}
+.tripPin.group,.tripPin.chosen{background:#103b3d;color:white;font-weight:800;font-size:16px}
+.tripPin.chosen{outline:3px solid #ffbd49;font-size:21px}
+.tripPick{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 10px}
+.tripPick select{width:100%;min-width:0;padding:7px;font-size:15px;background:#fff9ed}
+#tripCard{padding:14px}
+.tripInfo{display:grid;grid-template-columns:30% 1fr;gap:13px;align-items:center}
+.tripPhoto{background:linear-gradient(140deg,#d8eee4,#ffdfab);border-radius:14px;overflow:hidden;position:relative;display:grid;place-items:center;font-size:40px;height:116px}
+.tripPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tripPhoto span{position:absolute;bottom:0;background:#082425ce;color:white;font-size:10px;text-align:center;width:100%;padding:2px}
+.tripInfo h3{margin:4px 0;font-size:20px}
+.tripInfo p,#tripCard p{margin:4px 0;font-size:14px;line-height:1.35}
+.tripLinks{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;text-align:center;margin-top:12px}
+.tripLinks a{padding:11px 3px;font-size:14px}
+#explore .meta{font-size:13px}
+#tripNote{padding:8px 14px;background:#fff2d5;color:#764409;font-size:13px}
+#routeTip{margin:16px 0}
+#routeTip p{font-size:15px;margin:10px 0}
+@media(max-width:390px){.tripHead{padding:16px}.tripInfo{gap:10px}.tripInfo h3{font-size:18px}#tripCard{padding:11px}}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous"></head><body>
 <nav><a class="logo" href="#home"><i>⚄</i>Chơi Gì?</a><div class="row"><a href="#games">Trò chơi</a><a href="#schedule">Lịch Noel</a><a href="#tools">Quản trò</a><a href="#check">Chuẩn bị</a></div><a id="savedLink" href="#saved">♡ Đã lưu</a></nav>
 <main>
@@ -89,11 +119,145 @@ footer{text-align:center;padding:40px 0;color:#526463;font-size:14px}
 <select id="gear" aria-label="Dụng cụ"><option value="">Dụng cụ</option><option value="0">Không cần đồ</option><option value="1">Bộ nhóm có</option></select></div>
 <div class="row" id="modes"></div>
 <div class="line"><span role="status" id="status"></span><div class="row"><button id="clear">Xóa lọc</button><button id="share" hidden>Gửi danh sách</button></div></div><div class="grid" id="cards"></div><p style="text-align:center;margin:22px"><button id="more">Xem thêm</button></p></section>
-<section id="schedule" hidden><h2>Lịch trình đề xuất · 24–25/12/2026</h2><p>Cả nhóm chọn hoạt động khi đến nơi. Cướp quà đã xác nhận, giờ chơi dự kiến.</p><div class="notice" style="display:block"><h3>🎁 Thông báo từ sếp</h3><p>Năm nay nhóm mình sẽ chơi Cướp quà Giáng sinh nhé! Mỗi người chuẩn bị một món quà trị giá từ $45-50 trở lên, gói kín mang đến. Luật chơi sẽ được phổ biến trước khi bắt đầu nhé!</p></div><details><summary>Lake Sparrow · Tiện ích và giờ yên tĩnh</summary><p>Lake Sparrow Guest House: billiard, bóng bàn, bi lắc, phòng sinh hoạt, BBQ, hot tub, sauna và khu ven hồ. Xác nhận thiết bị, karaoke và quy định với chủ nhà trước khi sử dụng.</p><a href="https://www.lakesparrowguest.com/">Website chủ nhà</a> · <a href="https://www.airbnb.com.vn/rooms/815808767835101822">Airbnb</a><p>Giữ yên tĩnh từ 21:00 tối thứ Năm theo thông tin đã trao đổi; xác nhận lại với chủ nhà. Không xuống mặt hồ đóng băng, không dùng hot tub/sauna sau khi uống rượu.</p></details><div class="panel" id="explore"><div class="kicker">Khám phá tự do · 24/12</div><h2 style="margin:8px 0">Ghé đâu trên đường?</h2><p>Chạm icon để xem địa điểm. Cả nhóm quyết định hôm đi.</p><div id="tripFilters" class="row" style="margin:12px 0"></div><div id="tripMap" style="height:clamp(330px,55vh,520px);border-radius:16px;background:#e4e8e3;isolation:isolate"></div><div id="tripCard" aria-live="polite" style="margin-top:12px"></div><details><summary>Danh sách địa điểm</summary><div id="tripList"></div></details><small>Pin chỉ vị trí gần đúng; dùng Google Maps để xác định địa chỉ, ảnh thật, giờ mở cửa và chỉ đường. Giờ lễ chưa được xác nhận trực tiếp.</small></div><div style="background:#103b3d;color:#fff9ed;border-radius:22px;padding:22px;margin:18px 0"><span style="color:#ffcb65;font-weight:bold">LỊCH KHUYẾN NGHỊ · 24/12 · PHƯƠNG ÁN A</span><h2 style="margin:10px 0">Chill &amp; Check-in</h2><p>North York → Barrie → Lake Sparrow</p><a class="btn" style="display:inline-block;color:#132f33;background:#ffcb65" href="https://www.google.com/maps/dir/?api=1&origin=North+York+Toronto&destination=1585+Port+Stanton+Pkwy+Severn+Bridge&waypoints=118+Bradford+Street+Barrie%7CSpirit+Catcher+Barrie&travelmode=driving" target="_blank" rel="noopener">🗺 Mở bản đồ hành trình</a></div><div class="panel"><small>24/12 · 11:30</small><strong>Xuất phát North York</strong></div><div class="panel"><small>24/12 · 12:30</small><div><h3>🍔 Ăn trưa tại Barrie</h3><p><b>Malones Pint House</b> · 118 Bradford St<br>Giờ lễ công bố: 24/12 11:00–18:00; 25/12 12:00–21:00. Nên gọi đặt bàn.</p><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Malones%20Pint%20House%20118%20Bradford%20Street%20Barrie">Bản đồ</a><a class="btn" href="tel:+17057399070">Gọi quán</a></div><p style="margin-top:12px">Thông báo giờ lễ đăng ngày 17/12 (bản đăng lại).</p><details><summary>Phương án dự phòng</summary><p>Kenzington Burger Bar · 40 Dunlop St E. Giờ thường 11:00–02:00; chưa xác nhận giờ lễ.</p><a href="tel:+17053334546">Gọi 705-333-4546</a> · <a href="https://kenzington.ca/kenzington-dunlop-street/">Website</a><p>Mang sandwich dự phòng nếu quán đông hoặc đóng cửa.</p></details></div></div><div class="panel"><small>24/12 · 13:15</small><div><h3>📷 Dạo bờ hồ Barrie</h3><p>Spirit Catcher và Heritage Park · chụp ảnh nhóm, đi bộ nhẹ. Ngoài trời, chưa xác nhận tình trạng đóng đường hoặc lối đi do tuyết.</p><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Spirit%20Catcher%20Barrie%20Ontario">Spirit Catcher</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Heritage%20Park%20Barrie%20Ontario">Heritage Park</a></div><p style="margin-top:12px"><a href="https://www.barrie.ca/parking">Bãi đỗ xe &amp; phí</a> · Không mặc định miễn phí ngày 24.</p></div></div><div class="panel"><small>24/12 · 13:45</small><div><strong>Đi Lake Sparrow</strong><p>1585 Port Stanton Pkwy, Severn Bridge. Giờ di chuyển ước tính; bỏ qua dạo hồ nếu đường xấu hoặc trễ.</p><a href="https://www.google.com/maps/search/?api=1&query=1585%20Port%20Stanton%20Parkway%20Severn%20Bridge%20Ontario">Chỉ đường cottage ↗</a></div></div><p style="font-size:13px;color:#506366">Kiểm tra thông tin 21/12/2026. Giờ lễ Malones theo thông báo đăng lại ngày 17/12; chưa gọi xác nhận. <a href="https://511on.ca/">Kiểm tra đường Ontario 511</a> trước khi đi.</p><div class="panel"><small>24/12 · 15:00</small><br><strong>Check-in, khám phá cottage</strong></div><div class="panel"><small>24/12 · 15:45</small><br><strong><a href="#game-38">Bốc nhiệm vụ bí mật (tùy chọn) ↗</a></strong></div><div class="panel"><small>24/12 · 16:00</small><br><strong><a href="#game-84">Ai là thủ lĩnh?</a> hoặc thi đấu bốn trạm</strong></div><div class="panel"><small>24/12 · 17:00</small><br><strong>BBQ, thư giãn</strong></div><div class="panel"><small>24/12 · 18:30</small><br><strong>Ăn tối</strong></div><div class="panel"><small>24/12 · 19:30</small><br><strong><a href="#game-37">Cướp quà Giáng sinh ↗</a></strong></div><div class="panel"><small>24/12 · 20:15</small><br><strong>Karaoke và trò chơi TV</strong></div><div class="panel"><small>24/12 · 21:00</small><br><strong><a href="#game-21">Ma Sói ↗</a> · <a href="#game-22">Mèo Nổ ↗</a> · Giữ yên tĩnh</strong></div><div class="panel"><small>24/12 · 23:55</small><br><strong>Chúc mừng Giáng sinh, giữ yên tĩnh</strong></div><div class="panel"><small>25/12 · 08:00</small><br><strong>Ăn sáng</strong></div><div class="panel"><small>25/12 · 09:00</small><br><strong>Chơi tự do</strong></div><div class="panel"><small>25/12 · 09:30</small><br><strong>Công bố nhiệm vụ, tổng kết</strong></div><div class="panel"><small>25/12 · 10:00</small><br><strong>Dọn dẹp</strong></div><div class="panel"><small>25/12 · 11:00</small><br><strong>Check-out</strong></div><details><summary>Thi đấu bốn trạm thế nào?</summary><p>4 đội xuất phát ở 4 trạm khác nhau. Chơi 12 phút, chuyển trạm 3 phút theo thứ tự dưới đây. Sau 4 vòng, xếp hạng từng trạm theo điểm trung bình mỗi người. Lần lượt nhận 4, 3, 2, 1 điểm. Hòa cùng hạng, cộng bốn trạm để tìm đội thắng.</p><ol><li><a href="#game-29">Billiard mục tiêu ↗</a></li><li><a href="#game-30">Bóng bàn mục tiêu ↗</a></li><li>Bi lắc · Mỗi người sút 5 quả từ cùng một vị trí vào khung thành trống. Đếm số bàn.</li><li><a href="#game-0">Xếp tháp ly ↗</a> · Đo thời gian trung bình, nhanh hơn xếp trên.</li></ol></details></section>
+<section id="schedule" hidden>
+<div id="explore">
+ <div class="tripHead"><div class="kicker">24–25/12/2026 · Lake Sparrow</div>
+ <h2>Ghé đâu trên đường?</h2>
+ <p>11:30 từ North York · 15:00 nhận phòng</p></div>
+ <div id="tripFilters" aria-label="Loại địa điểm"></div>
+ <div class="tripPick"><select id="area" aria-label="Khu vực"></select><select id="stop" aria-label="Chọn điểm dừng"></select></div>
+ <div id="tripMap" aria-label="Bản đồ điểm dừng"></div>
+ <div id="tripNote">Chạm số để phóng to, chạm ghim để xem điểm.</div>
+ <div id="tripCard" aria-live="polite"></div>
+</div>
+<details id="routeTip"><summary>Gợi ý A · Ăn trưa và dạo hồ ở Barrie</summary>
+<p>11:30 rời North York → 12:30 ăn trưa → 13:15 chụp ảnh ở Spirit Catcher và Heritage Park → 13:45 đi tiếp → 15:00 nhận phòng.</p>
+<p>Cả nhóm quyết định hôm đi. Giờ ghé chỉ là dự kiến. Nếu trễ, bỏ qua dạo hồ và mang theo bữa trưa.</p>
+<p>Chưa xác nhận giờ lễ 24/12. Gọi trước cho <a href="tel:+17057399070">Malones</a> hoặc <a href="tel:+17053334546">Kenzington</a> nếu đi đông.</p>
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=North+York+Toronto&amp;destination=1585+Port+Stanton+Pkwy+Severn+Bridge&amp;waypoints=118+Bradford+Street+Barrie%7CSpirit+Catcher+Barrie&amp;travelmode=driving" target="_blank" rel="noopener">Xem tuyến gợi ý ↗</a> · <a href="https://www.barrie.ca/parking">Đỗ xe</a> · <a href="https://511on.ca/">Ontario 511</a>
+</details>
+<div class="notice" style="display:block"><h3>🎁 Thông báo từ sếp</h3><p>Năm nay nhóm mình sẽ chơi Cướp quà Giáng sinh nhé! Mỗi người chuẩn bị một món quà trị giá từ $45-50 trở lên, gói kín mang đến. Luật chơi sẽ được phổ biến trước khi bắt đầu nhé!</p></div><details><summary>Lake Sparrow · Tiện ích và giờ yên tĩnh</summary><p>Lake Sparrow Guest House: billiard, bóng bàn, bi lắc, phòng sinh hoạt, BBQ, hot tub, sauna và khu ven hồ. Xác nhận thiết bị, karaoke và quy định với chủ nhà trước khi sử dụng.</p><a href="https://www.lakesparrowguest.com/">Website chủ nhà</a> · <a href="https://www.airbnb.com.vn/rooms/815808767835101822">Airbnb</a><p>Giữ yên tĩnh từ 21:00 tối thứ Năm theo thông tin đã trao đổi; xác nhận lại với chủ nhà. Không xuống mặt hồ đóng băng, không dùng hot tub/sauna sau khi uống rượu.</p></details>
+<h2>Ở Lake Sparrow</h2>
+<div class="panel"><small>24/12 · 15:00</small><br><strong>Check-in, khám phá cottage</strong></div><div class="panel"><small>24/12 · 15:45</small><br><strong><a href="#game-38">Bốc nhiệm vụ bí mật (tùy chọn) ↗</a></strong></div><div class="panel"><small>24/12 · 16:00</small><br><strong><a href="#game-84">Ai là thủ lĩnh?</a> hoặc thi đấu bốn trạm</strong></div><div class="panel"><small>24/12 · 17:00</small><br><strong>BBQ, thư giãn</strong></div><div class="panel"><small>24/12 · 18:30</small><br><strong>Ăn tối</strong></div><div class="panel"><small>24/12 · 19:30</small><br><strong><a href="#game-37">Cướp quà Giáng sinh ↗</a></strong></div><div class="panel"><small>24/12 · 20:15</small><br><strong>Karaoke và trò chơi TV</strong></div><div class="panel"><small>24/12 · 21:00</small><br><strong><a href="#game-21">Ma Sói ↗</a> · <a href="#game-22">Mèo Nổ ↗</a> · Giữ yên tĩnh</strong></div><div class="panel"><small>24/12 · 23:55</small><br><strong>Chúc mừng Giáng sinh, giữ yên tĩnh</strong></div><div class="panel"><small>25/12 · 08:00</small><br><strong>Ăn sáng</strong></div><div class="panel"><small>25/12 · 09:00</small><br><strong>Chơi tự do</strong></div><div class="panel"><small>25/12 · 09:30</small><br><strong>Công bố nhiệm vụ, tổng kết</strong></div><div class="panel"><small>25/12 · 10:00</small><br><strong>Dọn dẹp</strong></div><div class="panel"><small>25/12 · 11:00</small><br><strong>Check-out</strong></div><details><summary>Thi đấu bốn trạm thế nào?</summary><p>4 đội xuất phát ở 4 trạm khác nhau. Chơi 12 phút, chuyển trạm 3 phút theo thứ tự dưới đây. Sau 4 vòng, xếp hạng từng trạm theo điểm trung bình mỗi người. Lần lượt nhận 4, 3, 2, 1 điểm. Hòa cùng hạng, cộng bốn trạm để tìm đội thắng.</p><ol><li><a href="#game-29">Billiard mục tiêu ↗</a></li><li><a href="#game-30">Bóng bàn mục tiêu ↗</a></li><li>Bi lắc · Mỗi người sút 5 quả từ cùng một vị trí vào khung thành trống. Đếm số bàn.</li><li><a href="#game-0">Xếp tháp ly ↗</a> · Đo thời gian trung bình, nhanh hơn xếp trên.</li></ol></details></section>
 <section hidden id="tools"><h2>Công cụ quản trò</h2><p>Chỉ lưu trên trình duyệt này. Dùng chung một máy để bốc không trùng.</p><div class="panel"><h3>Bốc thẻ chơi ngay</h3><select id="pack" aria-label="Bộ thẻ"><option>Diễn & vẽ</option><option>Ghế nóng</option><option>Kể trong 5 giây</option></select><div id="prompt">?</div><button class="primary" id="pick">Bốc thẻ</button></div><div class="panel"><h3>🕵️ Nhiệm vụ bí mật (tùy chọn)</h3><p>Mỗi người bốc một nhiệm vụ kín lúc đến. Hoàn thành tự nguyện trong chuyến đi, không làm ai khó xử. Sáng hôm sau kể lại. Dùng chung một điện thoại để tránh trùng nhiệm vụ.</p><button id="again">Chia lại từ đầu</button> <button id="missionDraw">Bốc nhiệm vụ</button> <button id="missionHide">Ẩn trước khi chuyền máy</button><p id="missionText" aria-live="polite"></p></div><div class="panel"><h3>Chia đội ngẫu nhiên</h3><label>Danh sách (mỗi tên một dòng)<textarea id="names" rows="5" style="display:block;width:100%;font:inherit"></textarea></label><button id="split">Chia 4 đội</button><pre id="teams" style="white-space:pre-wrap"></pre></div><div class="panel"><h3>Bảng điểm 4 đội</h3><div id="scores"></div><button id="scoreReset">Reset điểm</button><p><small>Điểm lưu trên thiết bị quản trò, không đồng bộ.</small></p></div><div class="panel"><h3>Bốc số cướp quà</h3><label>Số người <input id="count" type="number" min="1" max="50" value="20"></label><button id="reset">Bắt đầu lại</button><button class="primary" id="draw">Bốc số</button><h2 id="number">?</h2><p id="history"></p></div><div class="panel"><h3>Đếm ngược</h3><div id="clock">01:00</div><button id="start">Bắt đầu</button><select id="duration" aria-label="Số giây"><option  value="5">5 giây</option><option  value="10">10 giây</option><option  value="15">15 giây</option><option  value="20">20 giây</option><option  value="30">30 giây</option><option  value="45">45 giây</option><option selected value="60">60 giây</option><option  value="90">90 giây</option><option  value="120">120 giây</option><option  value="180">180 giây</option><option  value="480">480 giây</option><option  value="720">720 giây</option></select> <button id="stop">Dừng</button></div><div class="panel"><h3>Emoji Quiz</h3><h2 id="emoji">🏠👦🎄</h2><p id="answer"></p><button id="reveal">Mở đáp án</button> <button id="next">Câu tiếp</button></div></section><section hidden id="check"><h2>Đồ cần chuẩn bị</h2><div class="panel" id="checks"></div></section>
 </main><dialog id="detail" aria-labelledby="title"><button id="close" aria-label="Đóng">✕</button><div id="body"></div></dialog><footer>Chơi Gì?　✦　<a href="#games">Thư viện</a>　·　<a href="#schedule">Christmas Cottage</a></footer>
 <script src="games.js"></script><script src="app.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script><script>
-(()=>{const places=[["🚗","North York","Toronto","Điểm xuất phát",43.7615,-79.4111,"11:30 · điểm tập trung chưa chốt","North York Toronto",""],["📷","Spirit Catcher","Barrie","Ngắm cảnh",44.386,-79.69,"Ngoài trời · kiểm tra lối đi","Spirit Catcher Barrie","Spirit Catcher"],["📷","Heritage Park","Barrie","Ngắm cảnh",44.389,-79.686,"Ngoài trời · kiểm tra lối đi","Heritage Park Barrie",""],["📷","Centennial Park","Barrie","Ngắm cảnh",44.378,-79.689,"Ngoài trời · kiểm tra lối đi","Centennial Park Barrie",""],["❄️","Sunnidale Park","Barrie","Vui chơi",44.398,-79.713,"Phụ thuộc tuyết và điều kiện đường","Sunnidale Park Barrie",""],["❄️","Circle at the Centre","Barrie","Vui chơi",44.39,-79.688,"Chưa xác nhận giờ lễ và tình trạng băng","70 Collier Street Barrie",""],["🍜","Malones Pint House","Barrie","Ăn uống",44.381,-79.696,"Giờ lễ cần gọi xác nhận","118 Bradford Street Barrie",""],["🍜","Kenzington Burger Bar","Barrie","Ăn uống",44.389,-79.689,"Chưa xác nhận giờ lễ","40 Dunlop Street East Barrie",""],["☕","Homestead Artisan Bakery","Barrie","Cà phê",44.389,-79.687,"Chưa xác nhận giờ lễ","80 Dunlop Street East Barrie",""],["🛒","Park Place","Barrie","Mua sắm",44.338,-79.684,"Giờ lễ tùy cửa hàng","Park Place Barrie",""],["📷","Couchiching Beach Park","Orillia","Ngắm cảnh",44.614,-79.415,"Ngoài trời · kiểm tra lối đi","Couchiching Beach Park Orillia",""],["📷","Port of Orillia","Orillia","Ngắm cảnh",44.611,-79.414,"Ngoài trời · dịch vụ có thể nghỉ","Port of Orillia",""],["📷","Tudhope Park","Orillia","Ngắm cảnh",44.607,-79.387,"Ngoài trời · kiểm tra lối đi","Tudhope Park Orillia",""],["🍜","Downtown Orillia","Orillia","Ăn uống",44.608,-79.42,"Chọn quán trên Google Maps · kiểm tra giờ lễ","restaurants downtown Orillia Ontario",""],["🏡","Lake Sparrow","Severn Bridge","Điểm đến",44.795,-79.426,"15:00 check-in · vị trí pin tham khảo","1585 Port Stanton Parkway Severn Bridge",""]];const el=id=>document.getElementById(id);let map,layer,filter='',selected=1,seq=0;const url=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[6]+', Ontario, Canada');function show(i){selected=i;const p=places[i],n=++seq;el('tripCard').innerHTML='<div style="display:flex;gap:12px;align-items:center"><div id="tripPhoto" style="width:100px;height:90px;flex-shrink:0;background:#e8e0d2;border-radius:12px;display:grid;place-items:center;font-size:38px;overflow:hidden">'+p[0]+'</div><div><small>'+p[2]+' · '+p[3]+'</small><h3 style="margin:4px 0">'+p[1]+'</h3><small>'+p[5]+'</small></div></div><div class="row" style="margin-top:12px"><a class="btn primary" target="_blank" rel="noopener" href="'+url(p)+'">Google Maps · Ảnh &amp; đánh giá ↗</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p[6]+', Ontario, Canada')+'">Chỉ đường</a></div>';if(p[7])fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(p[7])).then(r=>r.ok?r.json():null).then(d=>{if(n!==seq||!d?.thumbnail?.source)return;const a=document.createElement('a');a.href=d.content_urls?.desktop?.page||url(p);a.target='_blank';a.rel='noopener';a.title='Ảnh Wikipedia';const img=document.createElement('img');img.src=d.thumbnail.source;img.alt=p[1]+' (Wikipedia)';img.style='width:100px;height:90px;object-fit:cover';a.append(img);el('tripPhoto').replaceChildren(a)}).catch(()=>{});}
-function draw(){const ids=places.map((p,i)=>i).filter(i=>!filter||places[i][3]===filter||i===0||i===places.length-1);el('tripList').replaceChildren(...ids.map(i=>{const b=document.createElement('button');b.style='display:block;width:100%;text-align:left;margin:6px 0';b.textContent=places[i][0]+' '+places[i][1]+' · '+places[i][2];b.onclick=()=>{show(i);if(map)map.setView([places[i][4],places[i][5]],14)};return b}));if(!ids.includes(selected))show(ids.find(i=>i!==0&&i!==places.length-1)??0);if(!map)return;layer.clearLayers();ids.forEach(i=>{const p=places[i];const icon=L.divIcon({className:'trip-pin',html:'<span style="display:grid;place-items:center;background:white;border:2px solid #103b3d;border-radius:50%;width:36px;height:36px;font-size:20px;box-shadow:0 2px 5px #0004">'+p[0]+'</span>',iconSize:[36,36],iconAnchor:[18,18]});L.marker([p[4],p[5]],{icon,title:p[1],alt:p[1]}).addTo(layer).bindTooltip(p[1]).on('click',()=>show(i))});}
-['','Ngắm cảnh','Ăn uống','Cà phê','Vui chơi','Mua sắm'].forEach(f=>{const b=document.createElement('button');b.textContent=f||'Tất cả';b.setAttribute('aria-pressed',String(!f));b.onclick=()=>{filter=f;[...el('tripFilters').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()};el('tripFilters').append(b)});function init(){if(el('schedule').hidden)return;if(!map&&window.L){map=L.map('tripMap').fitBounds(places.map(p=>[p[4],p[5]]),{padding:[20,20]});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=L.layerGroup().addTo(map);draw()}else if(!map){el('tripMap').textContent='Không tải được bản đồ. Chọn địa điểm trong danh sách bên dưới.'}if(map)setTimeout(()=>map.invalidateSize(),100)}show(1);draw();window.addEventListener('hashchange',init);init()})();
+(()=>{
+const places = [
+{"id": 0, "icon": "🚗", "name": "North York", "city": "Toronto", "kind": "Điểm xuất phát", "ll": [43.7615, -79.4111], "address": "North York, Toronto", "note": "Xuất phát lúc 11:30. Nhóm sẽ chốt điểm hẹn sau.", "photo": "", "illustration": false},
+{"id": 1, "icon": "📷", "name": "Spirit Catcher", "city": "Barrie", "kind": "Ngắm cảnh", "ll": [44.386, -79.69], "address": "15 Lakeshore Dr", "note": "Chụp ảnh nhóm bên tượng thép ven hồ.", "photo": "https://www.tourismbarrie.com/images/default-source/2023-subcategory-banners-1920-x-650/spirit-catcher.jpg?sfvrsn=f2cb0d13_0", "illustration": false},
+{"id": 2, "icon": "📷", "name": "Heritage Park", "city": "Barrie", "kind": "Ngắm cảnh", "ll": [44.389, -79.686], "address": "5 Simcoe St", "note": "Đi dạo ven vịnh, tìm biển trái tim Barrie.", "photo": "https://www.tourismbarrie.com/images/default-source/2023-call-to-action-box/barriemarina.png?sfvrsn=1a130513_0", "illustration": true},
+{"id": 3, "icon": "📷", "name": "Centennial Park", "city": "Barrie", "kind": "Ngắm cảnh", "ll": [44.378, -79.689], "address": "Lakeshore Dr", "note": "Đi bộ ngắn bên bãi biển và ngắm vịnh.", "photo": "https://www.tourismbarrie.com/images/default-source/2023-call-to-action-box/barriemarina.png?sfvrsn=1a130513_0", "illustration": true},
+{"id": 4, "icon": "❄️", "name": "Sunnidale Park", "city": "Barrie", "kind": "Vui chơi", "ll": [44.398, -79.713], "address": "265 Sunnidale Rd", "note": "Dạo vườn cây nếu đường mòn dễ đi.", "photo": "https://www.tourismbarrie.com/images/default-source/2023-slide-boxes-640-x-850/wintertrails.jpg?sfvrsn=b2380f13_0", "illustration": true},
+{"id": 5, "icon": "❄️", "name": "Circle at the Centre", "city": "Barrie", "kind": "Vui chơi", "ll": [44.39, -79.688], "address": "70 Collier St", "note": "Trượt băng ngoài trời nếu sân mở. Mang giày trượt.", "photo": "https://www.tourismbarrie.com/images/default-source/2023-hmpg-banner-1920-x-1012/winterfun_hmpgbanner.jpg?sfvrsn=d4390f13_0", "illustration": true},
+{"id": 6, "icon": "🍜", "name": "Malones Pint House", "city": "Barrie", "kind": "Ăn uống", "ll": [44.381, -79.696], "address": "118 Bradford St", "note": "Ăn trưa kiểu pub. Nên gọi trước nếu đi đông.", "photo": "https://www.tourismbarrie.com/images/default-source/2023-hmpg-banner-1920-x-1012/dining_hmpgbanner.jpg?sfvrsn=852d0d13_6", "illustration": true},
+{"id": 7, "icon": "🍜", "name": "Kenzington Burger Bar", "city": "Barrie", "kind": "Ăn uống", "ll": [44.389, -79.689], "address": "40 Dunlop St E", "note": "Burger và khoai chiên gần bờ hồ.", "photo": "https://www.tourismbarrie.com/images/default-source/partner-listing-box-images/kenzington-logo-600-x350.jpg?sfvrsn=93e43b13_0", "illustration": false},
+{"id": 8, "icon": "☕", "name": "Homestead Artisan Bakery", "city": "Barrie", "kind": "Cà phê", "ll": [44.38943, -79.687189], "address": "80 Dunlop St E", "note": "Mua bánh mì và cà phê mang đi.", "photo": "https://images.squarespace-cdn.com/content/v1/569d898edc5cb429858d367d/2f55fdaf-1609-4780-a574-3a579312613f/SpringMorrisPhoto_Homestead_Bread-8-_D2A1762.jpg", "illustration": false},
+{"id": 9, "icon": "🛒", "name": "Park Place", "city": "Barrie", "kind": "Mua sắm", "ll": [44.338956, -79.681231], "address": "Bryne Dr", "note": "Mua thêm đồ dùng trước khi lên cottage.", "photo": "https://cdn-files.eu.placewise.com/f/CJSLPRDOEBoTY21zX2NvbXBvbmVudF9pbWFnZSIVaWQtMTczOTgzMjYzNzQ3MC0yODk4OO_C-kG_t86vmIjfigV20nA788yh?transform=output=format:webp,quality:80/resize=width:1920,height:1920,fit:clip", "illustration": true},
+{"id": 10, "icon": "📷", "name": "Couchiching Beach Park", "city": "Orillia", "kind": "Ngắm cảnh", "ll": [44.616053, -79.415359], "address": "140 Canice St", "note": "Đi bộ ven hồ Couchiching, chụp ảnh nhóm.", "photo": "https://www.orillialakecountry.ca/wp-content/uploads/2026/10/couchiching-beach-1024x681.jpeg", "illustration": false},
+{"id": 11, "icon": "📷", "name": "Port of Orillia", "city": "Orillia", "kind": "Ngắm cảnh", "ll": [44.613168, -79.414345], "address": "50 Lightfoot Dr", "note": "Ngắm bến thuyền từ đường đi bộ.", "photo": "https://www.orillialakecountry.ca/wp-content/uploads/2026/10/Port-of-Orillia-1024x575.jpeg", "illustration": false},
+{"id": 12, "icon": "📷", "name": "Tudhope Park", "city": "Orillia", "kind": "Ngắm cảnh", "ll": [44.606395, -79.387223], "address": "450 Atherley Rd", "note": "Dạo công viên bên hồ, ghé tượng Gordon Lightfoot.", "photo": "https://www.orillialakecountry.ca/wp-content/uploads/2026/10/AHP13-01543-1024x680.jpg", "illustration": false},
+{"id": 13, "icon": "🍜", "name": "Mariposa Market", "city": "Orillia", "kind": "Ăn uống", "ll": [44.6097, -79.4172], "address": "109 Mississaga St E", "note": "Ghé tiệm bánh và mua đồ ăn nhẹ.", "photo": "https://www.mariposamarket.ca/wp-content/uploads/2021/04/IMG_1415-300x300.jpg", "illustration": false},
+{"id": 14, "icon": "🏡", "name": "Lake Sparrow Guest House", "city": "Severn Bridge", "kind": "Điểm đến", "ll": [44.7942575, -79.4046414], "address": "1585 Port Stanton Pkwy", "note": "Nhận phòng lúc 15:00. Kiểm tra địa chỉ trong đơn đặt chỗ.", "photo": "https://static.wixstatic.com/media/3d0c8e_811a6068e1b1446c86553895ee89f4cb~mv2.jpg/v1/fill/w_147,h_147,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/sparrow-lake-lakefront-property.jpg", "illustration": false}
+]
+const el=id=>document.getElementById(id)
+const area=el('area'), stop=el('stop'), panel=el('tripCard'), note=el('tripNote')
+let map, layer, kind='', visible=[], current=places[1]
+const overview='Toàn tuyến'
+for(const city of [overview,'Barrie','Orillia','Toronto','Severn Bridge']) area.add(new Option(city))
+area.value='Barrie'
+const filters=['','Ngắm cảnh','Ăn uống','Cà phê','Vui chơi','Mua sắm']
+for(const f of filters){
+ const b=document.createElement('button')
+ b.textContent=f?places.find(p=>p.kind===f).icon+' '+f:'Tất cả'
+ b.onclick=()=>{
+  kind=f
+  if(f&&!places.some(p=>p.city===area.value&&p.kind===kind))area.value=overview
+  refresh()
+ }
+ el('tripFilters').append(b)
+}
+area.onchange=()=>{kind='';refresh()}
+stop.onchange=()=>select(places[+stop.value],true)
+
+function select(p,focus=false){
+ current=p
+ stop.value=p.id
+ const q=encodeURIComponent(p.id===0?p.address+', Ontario, Canada':[p.name,p.address,p.city,'Ontario','Canada'].join(', '))
+ const base='https://www.google.com/maps/'
+ const hint=['Ăn uống','Cà phê','Mua sắm'].includes(p.kind)?'Giờ lễ 24/12 chưa xác nhận':p.kind==='Vui chơi'?'Kiểm tra điều kiện trước khi đi':''
+ panel.innerHTML=`
+ <div class="tripInfo">
+  <div class="tripPhoto">${p.icon}</div>
+  <div><div class="kicker">${p.city} · ${p.kind}</div><h3>${p.name}</h3>
+  <div class="meta">${p.address}</div><p>${p.note}</p></div>
+ </div>
+ ${hint?'<p style="color:#935010">'+hint+'</p>':''}
+ <div class="tripLinks"><a class="btn primary" target="_blank" rel="noopener" href="${base}search/?api=1&amp;query=${q}">Google Maps ↗</a>
+ <a class="btn" target="_blank" rel="noopener" href="${base}dir/?api=1&amp;destination=${q}">Chỉ đường ↗</a></div>`
+ if(p.photo){
+  const box=panel.querySelector('.tripPhoto'), img=new Image()
+  img.alt=p.illustration?'Ảnh minh họa khu vực':p.name
+  img.onload=()=>{
+   if(img.naturalWidth<45)return
+   if(p.id===1)img.style.objectPosition="12% center"
+   box.replaceChildren(img)
+   if(p.illustration){const label=document.createElement('span');label.textContent='Minh họa';box.append(label)}
+  }
+  img.src=p.photo
+ }
+ if(map&&focus)map.setView(p.ll,Math.max(16,map.getZoom()),{animate:false})
+ markers()
+}
+function markers(){
+ if(!map)return
+ layer.clearLayers()
+ const groups=[]
+ for(const p of visible){
+  const point=map.latLngToLayerPoint(p.ll)
+  const group=groups.find(g=>g.point.distanceTo(point)<46)
+  if(group) group.items.push(p)
+  else groups.push({point,items:[p]})
+ }
+ for(const {items} of groups){
+  const p=items[0], many=items.length>1
+  const title=many?items.length+' điểm · Phóng to':p.name
+  const icon=L.divIcon({className:'tripPin '+(many?'group':p===current?'chosen':''),html:many?String(items.length):p.icon,iconSize:[42,42]})
+  const pin=L.marker(p.ll,{icon,title,alt:title}).addTo(layer)
+  pin.getElement()?.setAttribute('aria-label',title)
+  pin.on('click',()=>{
+   if(many)map.fitBounds(items.map(x=>x.ll),{padding:[40,40],maxZoom:18,animate:false})
+   else select(p,true)
+  })
+ }
+}
+function refresh(){
+ visible=places.filter(p=>(area.value===overview||area.value===p.city)&&(!kind||kind===p.kind))
+ stop.replaceChildren(...visible.map(p=>new Option(p.icon+' '+p.name,p.id)))
+ Array.from(el('tripFilters').children).forEach((b,i)=>b.setAttribute('aria-pressed',filters[i]===kind))
+ if(map)map.fitBounds(visible.map(p=>p.ll),{padding:[35,35],maxZoom:16,animate:false})
+ select(visible.includes(current)?current:visible[0])
+}
+function init(){
+ if(el('schedule').hidden)return
+ if(map){map.invalidateSize();return}
+ if(window.L){
+  map=L.map('tripMap',{scrollWheelZoom:false,maxZoom:19})
+  layer=L.layerGroup().addTo(map)
+  let loaded=false
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+   referrerPolicy:'strict-origin-when-cross-origin',maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).on('tileerror',()=>{if(!loaded)note.textContent='Bản đồ đang tải chậm. Chọn điểm ở ô bên phải.'})
+    .on('tileload',()=>{if(!loaded)note.textContent='Chạm số để phóng to · Ghim gần đúng. Xem ảnh và đánh giá trên Google Maps.';loaded=true}).addTo(map)
+  map.whenReady(()=>map.on('zoomend',markers))
+ }else{
+  el('tripMap').hidden=true
+  note.textContent='Bản đồ chưa tải được. Chọn địa điểm ở ô bên phải.'
+ }
+ refresh()
+}
+window.addEventListener('hashchange',init)
+init()
+
+})()
 </script></body></html>
