@@ -41,7 +41,7 @@ function resetFilters(){
 }
 function route(){
  if($('detail').open)$('detail').close()
- page=location.hash.slice(1)||'home'
+ page=location.hash.startsWith('#trip=')?'schedule':location.hash.slice(1)||'home'
  shared=[...new Set(page.slice(5).split('.').filter(x=>/^\d{1,2}$/.test(x)&&games[+x]).map(Number))]
  const section=['home','schedule','tools','check'].includes(page)?page:'games'
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==section)
