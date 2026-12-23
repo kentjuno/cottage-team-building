@@ -102,6 +102,23 @@ footer{text-align:center;padding:40px 0;color:#526463;font-size:14px}
 #routeTip{margin:16px 0}
 #routeTip p{font-size:15px;margin:10px 0}
 @media(max-width:390px){.tripHead{padding:16px}.tripInfo{gap:10px}.tripInfo h3{font-size:18px}#tripCard{padding:11px}}
+#planner{padding:clamp(12px,3vw,24px);border-top:1px solid var(--line);background:#f4f8f4}
+#planner p,#planner small{display:block;font-size:13px;margin:8px 0;color:#456264}
+#planner button{padding:8px 11px;font-size:14px}
+#planner .routeRow{display:flex;align-items:center;gap:4px;padding:7px 0;border-bottom:1px solid #d6e3dc}
+#planner .routeRow a{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;padding:10px 0}
+#planner .routeRow button{padding:0;min-width:36px;font-size:18px;border:0;background:transparent}
+#planner .routeRow .grip{touch-action:none;cursor:grab;background:#123b3b;color:white;font-size:15px;min-width:43px}
+#planner .moving{opacity:.5}#planner .target{outline:2px dashed #be412b}
+#customStop,#legs{display:flex;gap:7px;margin:12px 0}
+#customStop input{min-width:0;flex:1;padding:9px}
+#legs{flex-direction:column;text-align:center}
+#legs a{background:#ffcd65;border:0}
+#startMode,#fallbackLink{width:100%}
+#sendRoute button{flex:1}
+#planStatus{font-weight:700;color:#a52e1d;font-size:14px}
+.tripPin.planned{background:#bd3725;color:white;font-weight:bold}
+#planJump{background:#ffcd65;border:0}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous"></head><body>
 <nav><a class="logo" href="#home"><i>⚄</i>Chơi Gì?</a><div class="row"><a href="#games">Trò chơi</a><a href="#schedule">Lịch Noel</a><a href="#tools">Quản trò</a><a href="#check">Chuẩn bị</a></div><a id="savedLink" href="#saved">♡ Đã lưu</a></nav>
 <main>
@@ -123,12 +140,24 @@ footer{text-align:center;padding:40px 0;color:#526463;font-size:14px}
 <div id="explore">
  <div class="tripHead"><div class="kicker">24–25/12/2026 · Lake Sparrow</div>
  <h2>Ghé đâu trên đường?</h2>
- <p>11:30 từ North York · 15:00 nhận phòng</p></div>
+ <p>11:30 từ North York · 15:00 nhận phòng</p><button id="planJump" style="color:var(--ink);margin-top:10px">Hành trình ↓</button></div>
  <div id="tripFilters" aria-label="Loại địa điểm"></div>
  <div class="tripPick"><select id="area" aria-label="Khu vực"></select><select id="stop" aria-label="Chọn điểm dừng"></select></div>
  <div id="tripMap" aria-label="Bản đồ điểm dừng"></div>
  <div id="tripNote">Chạm số để phóng to, chạm ghim để xem điểm.</div>
- <div id="tripCard" aria-live="polite"></div>
+ <div id="tripCard" aria-live="polite"></div><div style="padding:0 14px 16px"><button class="primary" id="addStop" style="width:100%">＋ Thêm vào hành trình</button></div>
+<section id="planner">
+<div class="line"><h3 style="margin:0">Hành trình của nhóm</h3><button id="sample">Tuyến mẫu</button></div>
+<p id="planIntro"></p>
+<div id="stops"></div>
+<form id="customStop"><input id="addressStop" required maxlength="120" aria-label="Địa chỉ mới" placeholder="Địa chỉ, thành phố, tỉnh…" autocomplete="off"><button>＋ Thêm</button></form>
+<select aria-label="Điểm xuất phát" id="startMode"><option value="here">Từ vị trí mỗi xe → A → …</option><option value="fixed">Xuất phát chung tại A</option></select>
+<div id="legs"></div>
+<label style="display:block;margin:10px 0" id="webChoice"><input id="webLink" type="checkbox" style="min-height:0"> Gửi danh sách A–Z thay cho Google Maps</label><div class="row" id="sendRoute"><button class="primary" id="sendPlan">Chia sẻ tuyến</button><button id="copyPlan">Sao chép link</button></div>
+<small>Ai có link cũng xem được địa chỉ. Đổi tuyến thì gửi lại link mới.</small>
+<div id="planStatus" role="status"></div>
+<input id="fallbackLink" readonly hidden aria-label="Link để sao chép">
+</section>
 </div>
 <details id="routeTip"><summary>Gợi ý A · Ăn trưa và dạo hồ ở Barrie</summary>
 <p>11:30 rời North York → 12:30 ăn trưa → 13:15 chụp ảnh ở Spirit Catcher và Heritage Park → 13:45 đi tiếp → 15:00 nhận phòng.</p>
@@ -141,7 +170,7 @@ footer{text-align:center;padding:40px 0;color:#526463;font-size:14px}
 <div class="panel"><small>24/12 · 15:00</small><br><strong>Check-in, khám phá cottage</strong></div><div class="panel"><small>24/12 · 15:45</small><br><strong><a href="#game-38">Bốc nhiệm vụ bí mật (tùy chọn) ↗</a></strong></div><div class="panel"><small>24/12 · 16:00</small><br><strong><a href="#game-84">Ai là thủ lĩnh?</a> hoặc thi đấu bốn trạm</strong></div><div class="panel"><small>24/12 · 17:00</small><br><strong>BBQ, thư giãn</strong></div><div class="panel"><small>24/12 · 18:30</small><br><strong>Ăn tối</strong></div><div class="panel"><small>24/12 · 19:30</small><br><strong><a href="#game-37">Cướp quà Giáng sinh ↗</a></strong></div><div class="panel"><small>24/12 · 20:15</small><br><strong>Karaoke và trò chơi TV</strong></div><div class="panel"><small>24/12 · 21:00</small><br><strong><a href="#game-21">Ma Sói ↗</a> · <a href="#game-22">Mèo Nổ ↗</a> · Giữ yên tĩnh</strong></div><div class="panel"><small>24/12 · 23:55</small><br><strong>Chúc mừng Giáng sinh, giữ yên tĩnh</strong></div><div class="panel"><small>25/12 · 08:00</small><br><strong>Ăn sáng</strong></div><div class="panel"><small>25/12 · 09:00</small><br><strong>Chơi tự do</strong></div><div class="panel"><small>25/12 · 09:30</small><br><strong>Công bố nhiệm vụ, tổng kết</strong></div><div class="panel"><small>25/12 · 10:00</small><br><strong>Dọn dẹp</strong></div><div class="panel"><small>25/12 · 11:00</small><br><strong>Check-out</strong></div><details><summary>Thi đấu bốn trạm thế nào?</summary><p>4 đội xuất phát ở 4 trạm khác nhau. Chơi 12 phút, chuyển trạm 3 phút theo thứ tự dưới đây. Sau 4 vòng, xếp hạng từng trạm theo điểm trung bình mỗi người. Lần lượt nhận 4, 3, 2, 1 điểm. Hòa cùng hạng, cộng bốn trạm để tìm đội thắng.</p><ol><li><a href="#game-29">Billiard mục tiêu ↗</a></li><li><a href="#game-30">Bóng bàn mục tiêu ↗</a></li><li>Bi lắc · Mỗi người sút 5 quả từ cùng một vị trí vào khung thành trống. Đếm số bàn.</li><li><a href="#game-0">Xếp tháp ly ↗</a> · Đo thời gian trung bình, nhanh hơn xếp trên.</li></ol></details></section>
 <section hidden id="tools"><h2>Công cụ quản trò</h2><p>Chỉ lưu trên trình duyệt này. Dùng chung một máy để bốc không trùng.</p><div class="panel"><h3>Bốc thẻ chơi ngay</h3><select id="pack" aria-label="Bộ thẻ"><option>Diễn & vẽ</option><option>Ghế nóng</option><option>Kể trong 5 giây</option></select><div id="prompt">?</div><button class="primary" id="pick">Bốc thẻ</button></div><div class="panel"><h3>🕵️ Nhiệm vụ bí mật (tùy chọn)</h3><p>Mỗi người bốc một nhiệm vụ kín lúc đến. Hoàn thành tự nguyện trong chuyến đi, không làm ai khó xử. Sáng hôm sau kể lại. Dùng chung một điện thoại để tránh trùng nhiệm vụ.</p><button id="again">Chia lại từ đầu</button> <button id="missionDraw">Bốc nhiệm vụ</button> <button id="missionHide">Ẩn trước khi chuyền máy</button><p id="missionText" aria-live="polite"></p></div><div class="panel"><h3>Chia đội ngẫu nhiên</h3><label>Danh sách (mỗi tên một dòng)<textarea id="names" rows="5" style="display:block;width:100%;font:inherit"></textarea></label><button id="split">Chia 4 đội</button><pre id="teams" style="white-space:pre-wrap"></pre></div><div class="panel"><h3>Bảng điểm 4 đội</h3><div id="scores"></div><button id="scoreReset">Reset điểm</button><p><small>Điểm lưu trên thiết bị quản trò, không đồng bộ.</small></p></div><div class="panel"><h3>Bốc số cướp quà</h3><label>Số người <input id="count" type="number" min="1" max="50" value="20"></label><button id="reset">Bắt đầu lại</button><button class="primary" id="draw">Bốc số</button><h2 id="number">?</h2><p id="history"></p></div><div class="panel"><h3>Đếm ngược</h3><div id="clock">01:00</div><button id="start">Bắt đầu</button><select id="duration" aria-label="Số giây"><option  value="5">5 giây</option><option  value="10">10 giây</option><option  value="15">15 giây</option><option  value="20">20 giây</option><option  value="30">30 giây</option><option  value="45">45 giây</option><option selected value="60">60 giây</option><option  value="90">90 giây</option><option  value="120">120 giây</option><option  value="180">180 giây</option><option  value="480">480 giây</option><option  value="720">720 giây</option></select> <button id="stop">Dừng</button></div><div class="panel"><h3>Emoji Quiz</h3><h2 id="emoji">🏠👦🎄</h2><p id="answer"></p><button id="reveal">Mở đáp án</button> <button id="next">Câu tiếp</button></div></section><section hidden id="check"><h2>Đồ cần chuẩn bị</h2><div class="panel" id="checks"></div></section>
 </main><dialog id="detail" aria-labelledby="title"><button id="close" aria-label="Đóng">✕</button><div id="body"></div></dialog><footer>Chơi Gì?　✦　<a href="#games">Thư viện</a>　·　<a href="#schedule">Christmas Cottage</a></footer>
-<script src="games.js"></script><script src="app.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script><script>
+<script src="games.js"></script><script src="app.js?v=route1"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script><script>
 (()=>{
 const places = [
 {"id": 0, "icon": "🚗", "name": "North York", "city": "Toronto", "kind": "Điểm xuất phát", "ll": [43.7615, -79.4111], "address": "North York, Toronto", "note": "Xuất phát lúc 11:30. Nhóm sẽ chốt điểm hẹn sau.", "photo": "", "illustration": false},
@@ -180,8 +209,168 @@ for(const f of filters){
 area.onchange=()=>{kind='';refresh()}
 stop.onchange=()=>select(places[+stop.value],true)
 
+const sample=[0,6,1,14], key='drive-plan-v1'
+let stops=[], sharedPlan=false, fromHere=true
+const letter=i=>String.fromCharCode(65+i)
+const label=x=>typeof x==='string'?x:places[x].name
+const address=x=>typeof x==='string'?x:x===0?places[0].address+', Ontario, Canada':[places[x].name,places[x].address,places[x].city,'Ontario','Canada'].join(', ')
+const status=t=>el('planStatus').textContent=t
+function directions(origin,points){
+ const url=new URL('https://www.google.com/maps/dir/')
+ const q=url.searchParams
+ q.set('api','1')
+ if(origin!=null)q.set('origin',address(origin))
+ q.set('destination',address(points.at(-1)))
+ if(points.length>1)q.set('waypoints',points.slice(0,-1).map(address).join('|'))
+ q.set('travelmode','driving')
+ return url.href
+}
+function segments(){
+ const legs=[]
+ let i=fromHere||stops.length===1?0:1
+ while(i<stops.length){
+  let end=Math.min(i+4,stops.length)
+  let url=directions(stops[i-1],stops.slice(i,end))
+  while(url.length>2048&&end>i+1)url=directions(stops[i-1],stops.slice(i,--end))
+  legs.push({url,first:Math.max(0,i-1),last:end-1})
+  i=end
+ }
+ return legs
+}
+function encodePlan(){
+ return (fromHere?'here':'fixed')+'~'+stops.map(x=>typeof x==='string'?'@'+encodeURIComponent(x).replace(/[~!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16)):x).join('~')
+}
+function loadPlan(raw){
+ const [mode,...parts]=raw.split('~')
+ if(!['here','fixed'].includes(mode)||parts.length>26||!parts.length)throw Error()
+ const parsed=parts.map(v=>{
+  if(/^\d{1,2}$/.test(v)&&places[+v])return +v
+  const text=decodeURIComponent(v.slice(1)).trim()
+  if(!v.startsWith('@')||!text||text.length>120||/[|\x00-\x1f]/.test(text)||encodeURIComponent(text).length>900)throw Error()
+  return text
+ })
+ stops=parsed;fromHere=mode==='here'
+}
+function node(tag,text,cls=''){
+ const n=document.createElement(tag)
+ n.textContent=text;n.className=cls;return n
+}
+function link(title,url){
+ const a=node('a',title)
+ a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
+}
+function move(i,j){
+ if(j===i||j<0||j>=stops.length)return
+ stops.splice(j,0,stops.splice(i,1)[0]);paint(true)
+}
+function row(x,i){
+ const r=node('div','','routeRow')
+ const b=node('button','⠿ '+letter(i),'grip')
+ b.setAttribute('aria-label','Kéo để đổi vị trí '+letter(i))
+ b.onpointerdown=e=>{
+  if(e.button!==0)return
+  b.setPointerCapture(e.pointerId)
+  r.classList.add('moving')
+  let target
+  b.onpointermove=ev=>{
+   target?.classList.remove('target')
+   target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.routeRow')
+   target?.classList.add('target')
+  }
+  b.onlostpointercapture=()=>{
+   target?.classList.remove('target');r.classList.remove('moving')
+   b.onpointermove=null
+  }
+  b.onpointerup=()=>{if(target)move(i,[...el('stops').children].indexOf(target))}
+ }
+ const a=link(label(x)+' ↗',directions(null,[x]))
+ a.setAttribute('aria-label','Chỉ đường đến '+label(x))
+ r.append(b,a)
+ for(const [symbol,title,d] of [['↑','Lên',-1],['↓','Xuống',1],['×','Xóa',0]]){
+  const btn=node('button',symbol)
+  btn.setAttribute('aria-label',title+' · '+letter(i))
+  btn.disabled=i+d<0||i+d>=stops.length
+  btn.onclick=()=>{if(d)move(i,i+d);else{stops.splice(i,1);paint(true)}}
+  r.append(btn)
+ }
+ return r
+}
+function updateAdd(){
+ const index=stops.indexOf(current.id)
+ el('addStop').textContent=index<0?'＋ Thêm '+current.name:'✓ Điểm '+letter(index)+' · Xem hành trình'
+}
+function paint(edit=false){
+ status('');el('fallbackLink').hidden=true
+ if(stops.length<2)fromHere=true
+ if(edit&&!sharedPlan){
+  try{if(stops.length)localStorage.setItem(key,encodePlan());else localStorage.removeItem(key)}catch{}
+ }
+ if(stops.length<2)fromHere=true
+ el('planJump').textContent='Hành trình · '+stops.length+' điểm ↓'
+ el('planIntro').textContent=(sharedPlan?'Tuyến được chia sẻ · ':'')+(stops.length?'Kéo chữ cái hoặc bấm ↑ ↓ để đổi thứ tự. Chạm tên để đi thẳng.':'Chọn ghim trên bản đồ hoặc nhập địa chỉ bên dưới.')
+ el('stops').replaceChildren(...stops.map(row))
+ el('startMode').value=fromHere?'here':'fixed'
+ el('startMode').disabled=stops.length<2
+ const legs=segments()
+ el('webChoice').hidden=legs.length!==1
+ el('legs').replaceChildren(...legs.map(({url,first,last},i)=>{
+  const a=link(legs.length===1?'Mở Google Maps ↗':'Chặng '+(i+1)+' · '+letter(first)+' → '+letter(last)+' ↗',url)
+  a.className='btn';return a
+ }))
+ for(const id of ['copyPlan','sendPlan'])el(id).disabled=!stops.length
+ updateAdd();markers()
+}
+function add(x){
+ if(stops.length>=26){status('Tối đa 26 điểm. Hãy xóa bớt một điểm.');return}
+ stops.push(x);paint(true)
+}
+function jump(){el('planner').scrollIntoView({block:'start'})}
+el('planJump').onclick=jump
+el('addStop').onclick=()=>{
+ if(stops.includes(current.id)){jump();return}
+ add(current.id)
+ if(!stops.includes(current.id))jump()
+}
+el('customStop').onsubmit=e=>{
+ e.preventDefault()
+ const input=el('addressStop'),v=input.value.trim()
+ if(!v||v.includes('|')||encodeURIComponent(v).length>900){status('Nhập địa chỉ ngắn hơn, không dùng ký tự |.');return}
+ add(v);if(stops.at(-1)===v)input.value=''
+}
+el('sample').onclick=()=>{
+ if(stops.length&&!confirm('Thay hành trình đang xem bằng tuyến mẫu qua Barrie?'))return
+ stops=sample.slice();fromHere=false;paint(true)
+}
+el('startMode').onchange=e=>{fromHere=e.target.value==='here';paint(true)}
+async function send(native){
+ const legs=segments()
+ const direct=legs.length===1&&!el('webLink').checked
+ const url=direct?legs[0].url:location.href.split('#')[0]+'#trip='+encodePlan()
+ const title='Hành trình · '+stops.length+' điểm'
+ if(native&&navigator.share){
+  try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(url);status(direct?'Đã chép link Google Maps.':'Đã chép link gồm đủ '+legs.length+' chặng.')}
+ catch{const input=el('fallbackLink');input.hidden=false;input.value=url;input.select();status('Chọn Sao chép để lấy link.')}
+}
+el('sendPlan').onclick=()=>send(true)
+el('copyPlan').onclick=()=>send(false)
+function openPlan(){
+ sharedPlan=location.hash.startsWith('#trip=')
+ let invalid=false
+ stops=[];fromHere=true
+ try{
+  const raw=sharedPlan?location.hash.slice(6):localStorage.getItem(key)
+  if(raw||sharedPlan)loadPlan(raw)
+ }catch{invalid=true}
+ paint()
+ if(invalid)status('Không đọc được tuyến. Hãy kiểm tra lại link.')
+ if(sharedPlan)requestAnimationFrame(jump)
+}
+
 function select(p,focus=false){
  current=p
+ updateAdd()
  stop.value=p.id
  const q=encodeURIComponent(p.id===0?p.address+', Ontario, Canada':[p.name,p.address,p.city,'Ontario','Canada'].join(', '))
  const base='https://www.google.com/maps/'
@@ -222,7 +411,8 @@ function markers(){
  for(const {items} of groups){
   const p=items[0], many=items.length>1
   const title=many?items.length+' điểm · Phóng to':p.name
-  const icon=L.divIcon({className:'tripPin '+(many?'group':p===current?'chosen':''),html:many?String(items.length):p.icon,iconSize:[42,42]})
+  const index=stops.indexOf(p.id)
+  const icon=L.divIcon({className:'tripPin '+(many?'group':index>=0?'planned':p===current?'chosen':''),html:many?String(items.length):index>=0?letter(index):p.icon,iconSize:[42,42]})
   const pin=L.marker(p.ll,{icon,title,alt:title}).addTo(layer)
   pin.getElement()?.setAttribute('aria-label',title)
   pin.on('click',()=>{
@@ -240,6 +430,7 @@ function refresh(){
 }
 function init(){
  if(el('schedule').hidden)return
+ openPlan()
  if(map){map.invalidateSize();return}
  if(window.L){
   map=L.map('tripMap',{scrollWheelZoom:false,maxZoom:19})
